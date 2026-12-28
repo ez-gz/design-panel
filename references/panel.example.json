@@ -1,0 +1,25 @@
+{
+ "title": "Tally marked up",
+ "app": "http://127.0.0.1:8791/kit/app.html",
+ "frame": "#phone",
+ "unfold": "#phone{height:auto!important;overflow:visible!important}",
+ "width": 390,
+ "max_height": 1560,
+ "bg": "#0B0B11",
+ "kit_dir": "../app",
+ "css": ["app.css"],
+ "data": ["data.js"],
+ "kit": ["app.js"],
+ "variants": [{"name": "mi"}, {"name": "km", "js": "UNIT='km'"}],
+ "groups": [{"id": "home", "name": "Home"}, {"id": "past", "name": "The past"}],
+ "pages": [
+  {"id": "home", "group": "home", "name": "Home", "how": "opens first", "steps": []},
+  {"id": "history", "group": "past", "name": "History", "how": "tap History", "steps": [["text", "History"], ["wait", 300]]}
+ ],
+ "components": [
+  {"id": "total", "name": "The total", "group": "home", "match": [["home", "hero-number"], ["home", "*"]], "ideas": ["hero"]},
+  {"id": "day-row", "name": "A row of a day", "group": "past", "match": [["history", "*"]]},
+  {"id": "tabs", "name": "How you get around", "group": "past", "structure": true, "match": [["*", "tab-bar"]]}
+ ],
+ "drop_titles": []
+}

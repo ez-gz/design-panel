@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="claude:search" content="{{search}}">
+<style>
+:root{color-scheme:dark;--bg:#15151E;--deep:#0B0B11;--line:#2A2A3A;--ink:#F1F1FF;--dim:#A9A9C6;--ac:#A48CFF;--high:#FF5A4D;--medium:#FFC93C;--low:#8FA8E8;--ok:#35D6A8}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+button,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:start}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px);max-width:1440px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.015em;margin:0}h4{font-size:16px;margin:0;font-weight:650}
+p{margin:0;max-width:66ch}.dim{color:var(--dim)}.s{font-size:14px;line-height:1.45}
+/* wall of every page */
+.top{background:var(--deep)}.wall{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:10px 8px;margin-top:26px}
+.wall a{display:block;position:relative;aspect-ratio:1/1.9;border-radius:7px;background-size:1000% calc(var(--rows)*100%);box-shadow:0 0 0 1px #26263a}.wall a:hover{box-shadow:0 0 0 2px var(--ac)}
+.wall i{position:absolute;width:7px;height:7px;margin:-3px;border-radius:9px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,17,.95);border-bottom:1px solid var(--line)}nav div{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,10px);max-width:1440px;margin:0 auto;scrollbar-width:none}nav a{flex:none;padding:0 10px;line-height:48px;font-size:15px;font-weight:600;color:var(--dim)}nav a:hover{color:var(--ink)}
+/* the points that matter most */
+.ten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px 32px;margin-top:26px}.ten>a{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:start}.ten h4{font-size:18px;line-height:1.25;margin-bottom:6px}
+.crop{position:relative;overflow:hidden;border-radius:10px;background:var(--deep);display:block}.crop img{position:absolute;max-width:none;display:block}
+/* a row of phones */
+.rail{display:flex;gap:28px;overflow-x:auto;padding:22px max(4vw,16px) 20px;scroll-snap-type:x proximity;scroll-padding-inline:max(4vw,16px);align-items:flex-start;scrollbar-color:#3a3a50 transparent}
+.rail>*{flex:none;scroll-snap-align:start}.area{background:var(--deep)}
+.pg{width:min(300px,78vw)}.pg header{min-height:52px;margin-bottom:10px}
+.shot{position:relative;overflow:hidden;border-radius:22px;background:#0B0B11;box-shadow:0 0 0 1px #30304a}.shot img{display:block;width:100%}.shot.cut:after{content:"";position:absolute;inset:auto 0 0;height:50px;background:linear-gradient(transparent,#0B0B11)}
+.bx{position:absolute;border:2px solid;border-radius:6px}.bx b{position:absolute;left:-2px;top:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:6px 0 6px 0;font-size:13px;line-height:20px;text-align:center;color:#0B0B11}.bx.on{background:rgba(164,140,255,.22);box-shadow:0 0 0 3px rgba(164,140,255,.6)}
+ol{list-style:none;margin:16px 0 0;padding:0}ol li{padding:9px 0}ol button{display:grid;grid-template-columns:24px 1fr;gap:10px;width:100%;min-height:44px}
+.n{width:24px;height:24px;border-radius:7px;font-weight:700;font-size:13px;line-height:24px;text-align:center;color:#0B0B11}
+.high{border-color:var(--high)}.medium{border-color:var(--medium)}.low{border-color:var(--low)}.n.high,.bx.high b,i.high{background:var(--high)}.n.medium,.bx.medium b,i.medium{background:var(--medium)}.n.low,.bx.low b,i.low{background:var(--low)}
+.fix{display:block;margin-top:4px;color:var(--ink)}.why{display:block;color:var(--dim)}li h4{line-height:1.3}
+.keep{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.keep b{color:var(--ok);font-weight:600}
+/* components */
+.cmp{padding:34px 0 10px;border-top:1px solid var(--line)}.cmp>header{padding:0 max(4vw,16px);max-width:1440px;margin:0 auto}.cmp:first-of-type{border:0}
+.op{width:min(300px,78vw)}.op .shot{width:100%;display:block}.op header{min-height:58px;margin-bottom:10px}.op .now{border-radius:22px}
+.tag{display:inline-block;font-size:13px;font-weight:650;line-height:22px;padding:0 8px;border-radius:7px;background:var(--ac);color:#0B0B11;vertical-align:2px;margin-inline-start:6px}.tag.tie{background:#33334a;color:var(--ink)}
+.act{display:flex;gap:8px;margin-top:12px}.act button{flex:1;min-height:44px;border-radius:12px;background:#26263a;text-align:center;font-weight:650}.act button:hover{background:#33334c}.act .pk[aria-pressed=true]{background:var(--ok);color:#062018}
+.note{display:block;width:100%;max-width:640px;min-height:48px;margin:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--deep);font-size:16px;resize:vertical}
+.foot{padding:0 max(4vw,16px) 24px;max-width:1440px;margin:0 auto}
+/* same thing twice, journeys */
+.twice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 36px;margin-top:26px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:start}.pair small{display:block;font-size:13px;color:var(--dim);margin-bottom:5px}
+.way{padding:18px 0;border-top:1px solid var(--line);display:grid;gap:6px}.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.steps span{background:#26263a;border-radius:9px;padding:5px 11px;font-size:15px}.steps span+span:before{content:"›";margin:0 10px 0 -2px;color:var(--dim)}
+/* pick bar and live phone */
+.bar{position:fixed;inset:auto 0 0;z-index:6;background:rgba(11,11,17,.96);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:space-between}.bar button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--ac);color:#0B0B11;font-weight:650}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:inherit}dialog::backdrop{background:rgba(5,5,9,.88)}
+.live{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.live iframe{width:min(var(--w),100vw);height:min(844px,calc(100dvh - 72px));border:0;border-radius:26px;background:#0B0B11;box-shadow:0 0 0 1px #3a3a55}
+.sw{display:flex;gap:6px;width:min(var(--w),100vw);max-width:100vw;padding:0 6px}.sw button{flex:1;min-height:44px;border-radius:12px;background:#26263a;text-align:center;font-weight:650}.sw [aria-pressed=true]{background:var(--ink);color:#0B0B11}.sw .pk[aria-pressed=true]{background:var(--ok);color:#062018}
+@media(min-width:1000px){.op{width:calc((min(1440px,100vw) - 8vw - 84px)/4)}}
+@media(max-width:900px){.wall{grid-template-columns:repeat(10,minmax(0,1fr));gap:7px 5px}.wall i{width:5px;height:5px;margin:-2px}}
+@media(max-width:480px){.wall{grid-template-columns:repeat(9,minmax(0,1fr))}.ten>a{grid-template-columns:104px 1fr}}
+</style></head><body>
+<div class="top"><div class="band"><h1 id="head">Every page, marked up</h1><p class="dim" id="lead"></p><div class="wall" id="wall"></div></div></div>
+<nav aria-label="Sections"><div id="nav"></div></nav>
+<div class="band" id="first"><h2>Fix these first</h2><div class="ten" id="ten"></div></div>
+<main id="areas"></main>
+<div class="band" id="twice"><h2>The same thing, drawn two ways</h2><p class="dim">Page-by-page review misses these. The winner is the look you approved last.</p><div class="twice" id="two"></div></div>
+<div class="band" id="ways"><h2>Trips through the app</h2><div id="way"></div></div>
+<div class="bar"><span id="count" role="status"></span><button type="button" id="copy">Copy my picks</button></div>
+<dialog id="dlg" aria-label="Try an option"><div class="live"><iframe id="fr" title="Working option"></iframe><div class="sw" id="sw"></div></div></dialog>
+<script src="panel.js"></script>
+<script>
+{
+const D=window.PANEL,$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PG=D.pages,W=D.width||390,src=p=>`img/p-${p}.webp`;
+/* a piece of a page, cut out by its box */
+const crop=(p,b,max,min=0)=>{let[x,y,X,Y]=b;if(X-x<min){const c=(x+X)/2;x=Math.max(0,Math.min(W-min,c-min/2));X=x+min;const m=Math.max(0,min*.36-(Y-y));y=Math.max(0,y-m/2);Y+=m/2}const w=X-x,h=Math.min(Y-y,max||9999);return`<span class="crop" style="aspect-ratio:${w}/${h}"><img loading="lazy" alt="" src="${src(p)}" style="width:${W/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%"></span>`};
+document.documentElement.style.setProperty('--w',W+'px');$('lead').textContent=D.lead;[['first',D.top],['twice',D.same],['ways',D.journeys]].forEach(([i,l])=>{$(i).hidden=!l.length});
+const ids=Object.keys(PG);
+$('wall').style.setProperty('--rows',D.rows);$('wall').innerHTML=ids.map((p,i)=>`<a href="#p-${p}" aria-label="${e(PG[p].name)}" title="${e(PG[p].name)}" style="background-image:url(img/wall.webp);background-position:${i%10/9*100}% ${D.rows>1?Math.floor(i/10)/(D.rows-1)*100:0}%">${PG[p].points.filter(q=>q.severity!=='low').map(q=>{const y=(q.box[1]+Math.min(q.box[3],q.box[1]+60))/2/(W*1.9);return y<.98?`<i class="${q.severity}" style="left:${(q.box[0]+q.box[2])/2/W*100}%;top:${y*100}%"></i>`:''}).join('')}</a>`).join('');
+$('nav').innerHTML=[['first','Fix first'],...D.groups.map(g=>['g-'+g.id,g.name]),['twice','Drawn two ways'],['ways','Trips']].filter(([i])=>!$(i)?.hidden).map(([i,n])=>`<a href="#${i}">${e(n)}</a>`).join('');
+$('ten').innerHTML=D.top.map(t=>`<a href="#${t.component?'c-'+t.component:'p-'+t.page}">${crop(t.page,t.box,t.max||230,190)}<span><h4>${e(t.title)}</h4><span class="s dim">${e(t.text)}</span></span></a>`).join('');
+const page=p=>{const q=PG[p],low=Math.max(640,...q.points.map(x=>Math.min(x.box[3],x.box[1]+420)+24)),h=Math.min(q.h,low);
+ return`<article class="pg" id="p-${p}"><header><h4>${e(q.name)}</h4><span class="s dim">${e(q.how)}</span></header><div class="shot${h<q.full?' cut':''}" style="aspect-ratio:${W}/${h}"><img loading="lazy" alt="${e(q.name)} today" src="${src(p)}">${q.points.map((x,i)=>x.box[1]<h?`<span class="bx ${x.severity}" data-k="${p}-${i}" style="left:${x.box[0]/W*100}%;top:${x.box[1]/h*100}%;width:${(x.box[2]-x.box[0])/W*100}%;height:${(Math.min(x.box[3],h-3)-x.box[1])/h*100}%"><b>${i+1}</b></span>`:'').join('')}</div>
+ <ol>${q.points.map((x,i)=>`<li><button type="button" data-k="${p}-${i}"><span class="n ${x.severity}">${i+1}</span><span><h4>${e(x.title)}</h4><span class="s why">${e(x.why)}</span><span class="s fix">${e(x.fix)}</span></span></button></li>`).join('')}</ol>${q.keep?`<p class="s keep"><b>Keep:</b> ${e(q.keep)}</p>`:''}</article>`};
+const comp=c=>`<section class="cmp" id="c-${c.id}"><header><h3>${e(c.name)}</h3><p class="dim">${e(c.problem)}</p></header><div class="rail"><div class="op"><header><h4>Today</h4></header><div class="now">${crop(c.now.page,c.now.box)}</div><div class="act"><button type="button" class="pk" data-c="${c.id}" data-o="today" aria-pressed="false">Keep today's</button></div></div>${c.options.map(o=>`<div class="op"><header><h4>${o.id.toUpperCase()}. ${e(o.name)}${c.vote?.pick===o.id?'<span class="tag">Panel pick</span>':c.vote?.tie?.includes(o.id)?'<span class="tag tie">Tie</span>':''}</h4></header><button type="button" class="shot" data-live="${c.id}/${o.id}" aria-label="Try ${e(o.name)}"><img loading="lazy" alt="${e(o.name)}" width="780" height="${o.h*2}" style="height:auto" src="img/o-${c.id}-${o.id}.webp"></button><div class="act"><button type="button" data-live="${c.id}/${o.id}">Try it</button><button type="button" class="pk" data-c="${c.id}" data-o="${o.id}" aria-pressed="false">Pick</button></div><p class="s" style="margin-top:10px">${e(o.idea)}</p><p class="s dim">${e(o.cost)}</p></div>`).join('')}</div><div class="foot">${c.vote?.why?`<p class="s dim" style="margin-bottom:12px">${e(c.vote.why)}</p>`:''}<textarea class="note" id="note-${c.id}" data-c="${c.id}" rows="1" maxlength="1500" aria-label="Note on ${e(c.name)}" placeholder="Note"></textarea></div></section>`;
+$('areas').innerHTML=D.groups.map(g=>`<section id="g-${g.id}"><div class="area"><div class="band" style="padding-bottom:0"><h2>${e(g.name)}</h2><p class="dim">${e(g.line)}</p></div><div class="rail">${g.pages.map(page).join('')}</div></div>${g.components.map(i=>comp(D.components[i])).join('')}</section>`).join('');
+$('two').innerHTML=D.same.map(k=>`<article><div class="pair">${k.boxes.slice(0,2).map(b=>`<div><small>${e(PG[b.page].name)}</small>${crop(b.page,b.box,200,230)}</div>`).join('')}</div><h4>${e(k.title)}</h4><p class="s why">${e(k.why)}</p><p class="s fix">${e(k.fix)}</p></article>`).join('');
+$('way').innerHTML=D.journeys.map(j=>`<div class="way"><h4>${e(j.name)}</h4><div class="steps">${j.steps.map(s=>`<span>${e(s)}</span>`).join('')}</div><p class="s why">${e(j.verdict)}</p><p class="s fix">${e(j.fix)}</p></div>`).join('');
+
+/* picks: saved with the page, so they reach every device */
+const picks={},N=Object.keys(D.components).length;let col=null,cur=null;
+const paint=()=>{document.querySelectorAll('.pk').forEach(b=>b.setAttribute('aria-pressed',picks[b.dataset.c]?.pick===b.dataset.o));$('count').textContent=`${Object.values(picks).filter(p=>p.pick).length} of ${N} picked`};
+const busy={},again={};
+const wait={},keepHere=()=>{try{localStorage.setItem('picks',JSON.stringify(picks))}catch{}};
+const save=async c=>{keepHere();if(!col){wait[c]=1;return}delete wait[c];if(busy[c]){again[c]=1;return}busy[c]=1;try{await col.doc(c).set({pick:picks[c].pick||'',note:picks[c].note||'',at:new Date().toISOString()})}catch{$('count').textContent='Not saved. Copy your picks instead'}busy[c]=0;if(again[c]){again[c]=0;save(c)}};
+const pick=(c,o)=>{const p=picks[c]??={};p.pick=p.pick===o?'':o;paint();save(c)};
+try{Object.assign(picks,JSON.parse(localStorage.getItem('picks')||'{}'))}catch{}
+const notes=()=>document.querySelectorAll('.note').forEach(t=>{if(document.activeElement!==t)t.value=picks[t.dataset.c]?.note||''});
+const show=(c,o)=>{cur=[c,o];$('fr').src='live.html#'+c+'/'+o;$('sw').innerHTML=['a','b','c'].map(x=>`<button type="button" data-go="${x}" aria-pressed="${x===o}">${x.toUpperCase()}</button>`).join('')+`<button type="button" class="pk" data-c="${c}" data-o="${o}">Pick</button><button type="button" data-go="">Close</button>`;paint();if(!$('dlg').open)$('dlg').showModal()};
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-live],.pk,[data-go],[data-k]');if(!t){if(ev.target===$('dlg')||ev.target.classList?.contains('live'))$('dlg').close();return}
+ if(t.dataset.live)show(...t.dataset.live.split('/'));else if(t.classList.contains('pk'))pick(t.dataset.c,t.dataset.o);else if('go' in t.dataset)t.dataset.go?show(cur[0],t.dataset.go):$('dlg').close();
+ else{document.querySelectorAll('.bx.on').forEach(b=>b.classList.remove('on'));const b=document.querySelector(`.bx[data-k="${t.dataset.k}"]`);b?.classList.add('on');if(t.tagName==='BUTTON')b?.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'})}});
+$('dlg').addEventListener('close',()=>{$('fr').src='about:blank'});
+let timer;document.addEventListener('input',ev=>{const t=ev.target;if(!t.classList.contains('note'))return;(picks[t.dataset.c]??={}).note=t.value;keepHere();clearTimeout(timer);timer=setTimeout(()=>save(t.dataset.c),500)});
+document.addEventListener('focusout',ev=>{if(ev.target.classList?.contains('note')&&picks[ev.target.dataset.c])save(ev.target.dataset.c)});
+$('copy').addEventListener('click',async()=>{const t=Object.entries(picks).filter(([c,p])=>D.components[c]&&(p.pick||p.note)).map(([c,p])=>`${D.components[c].name}: ${p.pick==='today'?"keep today's":(p.pick||'no pick').toUpperCase()}${p.note?' ('+p.note+')':''}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy failed'}setTimeout(()=>$('copy').textContent='Copy my picks',1600)});
+paint();notes();
+(async()=>{const db=await window.claude?.use?.('db');if(!db)return;col=db.collection('picks');Object.keys(wait).forEach(save);col.onSnapshot(s=>{s.docs.forEach(d=>{const v=d.data();if(!busy[d.id]&&!wait[d.id]&&document.activeElement?.dataset?.c!==d.id)picks[d.id]={pick:v.pick||'',note:v.note||''}});paint();notes()},()=>{})})().catch(()=>{});
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script></body></html>

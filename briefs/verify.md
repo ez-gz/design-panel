@@ -1,0 +1,10 @@
+# Checking the panel's points ({{date}})
+Several judges marked up the app's pages without seeing each other. Before the owner reads the points, check them. Be the sceptic: a wrong point costs the owner's trust in all of them.
+Read `{{RUN}}/briefs/judge.md` (the owner's rules) and your input `{{RUN}}/verify/in<N>.json`. For every point:
+1. Is it TRUE? Look at the picture `{{RUN}}/p/<page>.png` (the box is in its pixels) and, where the claim is about behaviour, numbers or taps, at the code (`{{kit_dir}}`, read-only). Capture artefacts are not findings: {{list}}. Drop what is false, and say why in `dropped`.
+2. Does it go against the owner's own rules or a past decision? Drop it.
+3. Is it the same as another point on the same page? Merge: keep the clearest words and the tightest box, the higher severity only if you agree with it, and list all ids.
+4. Is the severity right? high = the owner would misread something, tap the wrong thing or not find what they came for. medium = costs effort or breaks the owner's rules visibly. low = polish. The same rule broken on many pages is at most medium.
+5. Is the box right? Tight, on what the words describe. Fix it if not.
+Then rewrite title, why and fix so a tired person gets it at first read: title max 8 words, why at most 2 short sentences, fix at most 2, plain everyday words, no jargon, no code names, "you/your" for the reader, everyday names of pages. Never state an unchecked number.
+Write `{{RUN}}/verify/out<N>.json`: {"points":[{"ids":[3,17],"page":"","component":"<owner value of the input>","severity":"","title":"","box":[x1,y1,x2,y2],"why":"","fix":"","bug":true|false,"checked":"how you know, max 12 words"}],"dropped":[{"ids":[5],"why":"short"}]}. bug = true when the code does something wrong, as against a design choice; for each bug add "where":"file:line". Every input id appears exactly once, in points or dropped: check with `cd {{RUN}} && python3 {{SKILL}}/scripts/panel.py verified`. No sub-agents, no commits{{, nothing leaves this Mac}}. Return at most 12 lines: counts, the bugs with file:line, and the three points that matter most.
